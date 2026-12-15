@@ -22,8 +22,12 @@ export function About() {
             <div className="md:col-span-4">
               <div className="aspect-[4/5] w-full overflow-hidden rounded-card border border-hairline bg-canvas">
                 <img
-                  src="/images/portrait.png"
+                  src="/images/portrait.webp"
                   alt="Muriithi Derrick portrait"
+                  width={900}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>

@@ -97,7 +97,7 @@ export const projects: Project[] = [
       'A promotional flyer for a custom cake studio, featuring event cakes and a clear call to order.',
     category: 'design',
     tags: ['PRINT', 'SOCIAL', 'FLYER'],
-    image: '/images/blessup-cakes-ad.png',
+    image: '/images/blessup-cakes-ad.webp',
     imageAlt: 'Blessup Cakes & Pastry custom cake promotional campaign design',
     link: '#',
     aspectRatio: 'aspect-[1080/1350]',
@@ -111,7 +111,7 @@ export const projects: Project[] = [
       'A multi-service promotional flyer for a photography and drone studio, combining brand identity with service highlights.',
     category: 'design',
     tags: ['PRINT', 'FLYER', 'BRANDING'],
-    image: '/images/vince-photography-ad.png',
+    image: '/images/vince-photography-ad.webp',
     imageAlt: 'Vince Photography & Livestream promotional flyer design',
     link: '#',
     aspectRatio: 'aspect-[1080/1078]',
@@ -125,7 +125,7 @@ export const projects: Project[] = [
       'A campaign poster built around a clear leadership message, with strong hierarchy and a readable call to action.',
     category: 'design',
     tags: ['POSTER', 'PRINT', 'CAMPAIGN'],
-    image: '/images/samantha-election-poster.png',
+    image: '/images/samantha-election-poster.webp',
     imageAlt: 'Samantha Student Campaign leadership poster design',
     link: '#',
     aspectRatio: 'aspect-[2480/3508]',
@@ -169,7 +169,7 @@ export const gallery: GalleryItem[] = [
     title: 'Blessup Cakes & Pastry Ad',
     category: 'social',
     year: '2025',
-    image: '/images/blessup-cakes-ad.png',
+    image: '/images/blessup-cakes-ad.webp',
     aspectRatio: 'aspect-[1080/1350]',
   },
   {
@@ -177,7 +177,7 @@ export const gallery: GalleryItem[] = [
     title: 'Abicasa Property Agency Flyer',
     category: 'poster',
     year: '2025',
-    image: '/images/abicasa-property-ad.png',
+    image: '/images/abicasa-property-ad.webp',
     aspectRatio: 'aspect-[720/619]',
   },
   {
@@ -185,7 +185,7 @@ export const gallery: GalleryItem[] = [
     title: 'Nails by Tessa Ad',
     category: 'social',
     year: '2025',
-    image: '/images/nails-by-tessa-ad.png',
+    image: '/images/nails-by-tessa-ad.webp',
     aspectRatio: 'aspect-square',
   },
   {
@@ -193,7 +193,7 @@ export const gallery: GalleryItem[] = [
     title: 'Vince Photography Flyer',
     category: 'poster',
     year: '2025',
-    image: '/images/vince-photography-ad.png',
+    image: '/images/vince-photography-ad.webp',
     aspectRatio: 'aspect-[1080/1078]',
   },
   {
@@ -201,7 +201,7 @@ export const gallery: GalleryItem[] = [
     title: 'Happy Birthday Card',
     category: 'social',
     year: '2025',
-    image: '/images/birthday-card.jpg',
+    image: '/images/birthday-card.webp',
     aspectRatio: 'aspect-square',
   },
   {
@@ -209,7 +209,7 @@ export const gallery: GalleryItem[] = [
     title: 'Samantha Election Poster',
     category: 'poster',
     year: '2026',
-    image: '/images/samantha-election-poster.png',
+    image: '/images/samantha-election-poster.webp',
     aspectRatio: 'aspect-[2480/3508]',
   },
   {
@@ -266,7 +266,7 @@ export const siteContent: SiteContent = {
     mockup: {
       browserUrl: 'kora-studio.dev',
       website: {
-        src: '/images/kora-platform-ui.png',
+        src: '/images/kora-platform-ui.webp',
         alt: 'Kora Studio web platform interface mockup designed and engineered by Muriithi Derrick',
         tag: 'WEB + BRAND',
         caption: 'Kora Platform UI',
@@ -278,10 +278,10 @@ export const siteContent: SiteContent = {
         caption: 'Nairobi Type Lab',
       },
       logo: {
-        src: '/images/hero-logo.jpg',
-        alt: 'Volta geometric logo mark and grid construction specimen',
+        src: '/images/nexustechhub.webp',
+        alt: 'NexusTechHub logo mark and grid',
         tag: 'IDENTITY',
-        caption: 'Volta Brand Mark',
+        caption: 'NexusTechHub',
       },
     },
   },

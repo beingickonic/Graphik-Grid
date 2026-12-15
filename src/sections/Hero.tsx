@@ -115,6 +115,10 @@ export function Hero() {
                       <img
                         src={mockup.website.src}
                         alt={mockup.website.alt}
+                        width={1254}
+                        height={1254}
+                        fetchPriority="high"
+                        decoding="async"
                         onError={() => setWebsiteError(true)}
                         className="h-full w-full object-contain object-top"
                       />
@@ -143,6 +147,9 @@ export function Hero() {
                   <img
                     src={mockup.poster.src}
                     alt={mockup.poster.alt}
+                    width={520}
+                    height={680}
+                    decoding="async"
                     onError={() => setPosterError(true)}
                     className="block aspect-[520/680] w-full rounded-[6px] border border-hairline object-cover"
                   />
@@ -175,6 +182,9 @@ export function Hero() {
                   <img
                     src={mockup.logo.src}
                     alt={mockup.logo.alt}
+                    width={1536}
+                    height={1024}
+                    decoding="async"
                     onError={() => setLogoError(true)}
                     className="block aspect-[4/3] w-full rounded-[6px] border border-hairline object-cover"
                   />

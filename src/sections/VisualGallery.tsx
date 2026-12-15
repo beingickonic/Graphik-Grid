@@ -218,6 +218,8 @@ export function VisualGallery() {
               <img
                 src={activeItem.image}
                 alt={activeItem.title}
+                loading="lazy"
+                decoding="async"
                 className="max-h-[68vh] w-auto max-w-full rounded-card border border-hairline object-contain shadow-card"
               />
 

@@ -46,8 +46,11 @@ export function Navbar() {
           >
             <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-control border border-hairline bg-surface p-1 transition-colors duration-200 group-hover:border-cobalt">
               <img
-                src="/images/graphik-grid-logo.png"
+                src="/images/graphik-grid-logo.webp"
                 alt="Graphik Grid logo"
+                width={40}
+                height={40}
+                decoding="async"
                 className="h-full w-full object-contain"
               />
             </span>
