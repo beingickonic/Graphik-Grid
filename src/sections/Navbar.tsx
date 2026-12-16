@@ -5,16 +5,13 @@ import { siteContent } from '../data/content';
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const openButtonRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const { identity, navigation } = siteContent;
 
   useEffect(() => {
     if (!menuOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
+    document.body.classList.add('overflow-hidden');
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -23,10 +20,20 @@ export function Navbar() {
       }
     };
 
+    const mediaQuery = window.matchMedia('(min-width: 768px)');
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMenuOpen(false);
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
+    mediaQuery.addEventListener('change', handleBreakpointChange);
+
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.classList.remove('overflow-hidden');
       window.removeEventListener('keydown', handleKeyDown);
+      mediaQuery.removeEventListener('change', handleBreakpointChange);
     };
   }, [menuOpen]);
 
@@ -36,7 +43,12 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+    <>
+      <header
+        className={`sticky top-0 z-50 border-b border-hairline ${
+          menuOpen ? 'bg-canvas' : 'bg-canvas/90 backdrop-blur-md'
+        }`}
+      >
       <Container>
         <div className="flex h-16 lg:h-[72px] items-center justify-between gap-4">
           {/* Left: Brand Name / Logo */}
@@ -96,14 +108,14 @@ export function Navbar() {
               {navigation.ctaLabel}
             </Button>
 
-            {/* Mobile Hamburger Trigger */}
+            {/* Mobile Hamburger / Close Trigger */}
             <button
               ref={openButtonRef}
               type="button"
-              onClick={() => setMenuOpen(true)}
+              onClick={() => (menuOpen ? handleClose() : setMenuOpen(true))}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation-overlay"
-              aria-label="Open navigation menu"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-hairline bg-surface text-ink transition-colors hover:bg-muted md:hidden"
             >
               <svg
@@ -113,65 +125,38 @@ export function Navbar() {
                 fill="none"
                 aria-hidden="true"
               >
-                <path
-                  d="M3 5.5H17M3 10H17M3 14.5H17"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                />
+                {menuOpen ? (
+                  <path
+                    d="M5 5L15 15M15 5L5 15"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                  />
+                ) : (
+                  <path
+                    d="M3 5.5H17M3 10H17M3 14.5H17"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                  />
+                )}
               </svg>
             </button>
           </div>
         </div>
       </Container>
+      </header>
 
-      {/* Mobile Full-Screen Navigation Overlay */}
+      {/* Mobile Full-Screen Navigation Overlay (below header bar) */}
       {menuOpen && (
         <div
           id="mobile-navigation-overlay"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-canvas p-4 sm:p-6 md:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col justify-between gap-6 overflow-y-auto bg-canvas p-4 sm:p-6 md:hidden"
         >
-          <div className="flex items-center justify-between border-b border-hairline pb-4">
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-control bg-ink font-mono text-xs font-semibold text-surface"
-              >
-                {identity.shortMark}
-              </span>
-              <span className="font-heading text-base font-bold text-ink">
-                {identity.name}
-              </span>
-            </div>
-
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={handleClose}
-              aria-label="Close navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-hairline bg-surface text-ink transition-colors hover:bg-muted"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M5 5L15 15M15 5L5 15"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-          </div>
-
-          <nav aria-label="Mobile navigation links" className="my-auto py-8">
+          <nav aria-label="Mobile navigation links" className="py-2">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-ink-secondary">
               // NAVIGATION
             </p>
@@ -193,7 +178,7 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="flex flex-col gap-4 border-t border-hairline pt-5">
+          <div className="mt-auto flex flex-col gap-4 border-t border-hairline pt-5">
             <div className="flex items-center justify-between">
               <StatusBadge status="online" label={identity.availabilityFull} />
               <span className="font-mono text-xs text-ink-secondary">
@@ -212,7 +197,7 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
 
