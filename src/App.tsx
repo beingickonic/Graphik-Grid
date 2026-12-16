@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { WhatsAppButton } from './components';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
@@ -11,6 +12,8 @@ import { VisualGallery } from './sections/VisualGallery';
 import { Works } from './sections/Works';
 
 export function App() {
+  const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);
+
   return (
     <div className="min-h-screen flex flex-col">
       <a
@@ -24,7 +27,7 @@ export function App() {
 
       <main id="main-content" className="flex-1 pb-20 sm:pb-12">
         <Hero />
-        <Works />
+        <Works onCaseStudyOpenChange={setIsCaseStudyOpen} />
         <VisualGallery />
         <Services />
         <About />
@@ -34,7 +37,7 @@ export function App() {
         <Contact />
       </main>
 
-      <WhatsAppButton />
+      <WhatsAppButton hidden={isCaseStudyOpen} />
     </div>
   );
 }

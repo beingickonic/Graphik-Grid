@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
-import { Container, ProjectCard } from '../components';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { CaseStudyModal, Container, ProjectCard } from '../components';
 import { projects } from '../data/content';
-import type { ProjectCategory } from '../data/content';
+import type { Project, ProjectCategory } from '../data/content';
 
 type FilterTabId = 'all' | ProjectCategory;
 
@@ -16,8 +16,34 @@ const FILTER_TABS: FilterTab[] = [
   { id: 'web', label: 'Web Development' },
 ];
 
-export function Works() {
+interface WorksProps {
+  onCaseStudyOpenChange?: (open: boolean) => void;
+}
+
+export function Works({ onCaseStudyOpenChange }: WorksProps) {
   const [activeTab, setActiveTab] = useState<FilterTabId>('all');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleOpenCaseStudy = useCallback(
+    (project: Project, triggerEl: HTMLButtonElement | null) => {
+      triggerRef.current = triggerEl;
+      setSelectedProject(project);
+      onCaseStudyOpenChange?.(true);
+    },
+    [onCaseStudyOpenChange]
+  );
+
+  const handleCloseCaseStudy = useCallback(() => {
+    setSelectedProject(null);
+    onCaseStudyOpenChange?.(false);
+    const triggerEl = triggerRef.current;
+    if (triggerEl) {
+      setTimeout(() => {
+        triggerEl.focus();
+      }, 10);
+    }
+  }, [onCaseStudyOpenChange]);
 
   const filteredProjects = useMemo(() => {
     if (activeTab === 'all') return projects;
@@ -115,11 +141,19 @@ export function Works() {
         >
           {filteredProjects.map((project) => (
             <div key={project.id} className="inline-block w-full">
-              <ProjectCard project={project} />
+              <ProjectCard
+                project={project}
+                onOpenCaseStudy={handleOpenCaseStudy}
+              />
             </div>
           ))}
         </div>
       </Container>
+
+      <CaseStudyModal
+        project={selectedProject}
+        onClose={handleCloseCaseStudy}
+      />
     </section>
   );
 }

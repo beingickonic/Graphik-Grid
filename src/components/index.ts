@@ -1,6 +1,7 @@
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
 export { Card } from './Card';
+export { CaseStudyModal } from './CaseStudyModal';
 export { Container } from './Container';
 export { SectionLabel } from './SectionLabel';
 export { StatusBadge } from './StatusBadge';

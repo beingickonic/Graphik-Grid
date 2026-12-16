@@ -4,6 +4,7 @@ import { Tag } from './Tag';
 
 interface ProjectCardProps {
   project: Project;
+  onOpenCaseStudy?: (project: Project, triggerEl: HTMLButtonElement | null) => void;
 }
 
 /**
@@ -15,7 +16,7 @@ interface ProjectCardProps {
  * - Space Grotesk title, body description, [TAG] chips
  * - Accessible "View Case Study ->" link
  */
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
   const {
     index,
     year,
@@ -28,6 +29,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     liveUrl,
     repoUrl,
     aspectRatio,
+    caseStudy,
   } = project;
 
   return (
@@ -95,9 +97,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
           ))}
         </div>
 
-        {/* Action buttons (only shown when liveUrl or repoUrl is provided) */}
-        {(liveUrl || repoUrl) && (
+        {/* Action buttons */}
+        {(liveUrl || repoUrl || (caseStudy && onOpenCaseStudy)) && (
           <div className="mt-3 flex flex-wrap items-center gap-2.5">
+            {caseStudy && onOpenCaseStudy && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={(event) => onOpenCaseStudy(project, event.currentTarget)}
+                aria-label={`Read case study: ${title}`}
+              >
+                Read case study
+              </Button>
+            )}
             {liveUrl && (
               <Button
                 href={liveUrl}

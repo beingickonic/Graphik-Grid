@@ -13,6 +13,15 @@ export interface GalleryItem {
   aspectRatio: string;
 }
 
+export interface ProjectCaseStudy {
+  overview: string;
+  problem: string;
+  role: string[];
+  features: string[];
+  stack: string[];
+  screenshots: { src: string; alt: string }[];
+}
+
 export interface Project {
   id: string;
   index: string; // e.g. "01"
@@ -27,6 +36,7 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   aspectRatio: string;
+  caseStudy?: ProjectCaseStudy;
 }
 
 // ─── Component Interfaces ──────────────────────────────────────────────────────
@@ -162,6 +172,35 @@ export const projects: Project[] = [
     imageAlt: 'Ziwani Poultry Management System dashboard and customer portal interface',
     link: '#',
     aspectRatio: 'aspect-[16/10]',
+    caseStudy: {
+      overview:
+        'A web platform for running Ziwani Poultry Farm in Meru. It brings daily farm records, feed and health tracking, sales and deliveries, and a customer ordering portal into one system.',
+      problem:
+        'Records lived on paper clipboards and scattered notebooks, so feed, flock health, sales and money were never connected. The farm needed one place to record daily work, spot problems early, and take and deliver customer orders.',
+      role: [
+        'UI and UX design',
+        'Frontend development',
+        'Backend and database development',
+      ],
+      features: [
+        'Daily records for eggs, feed and flock health',
+        'Six user roles: admin, manager, worker, dispatcher, driver and customer',
+        'Customer portal with self sign-up, admin approval and online ordering',
+        'Delivery zones with set delivery fees',
+        'Manual M-Pesa payment flow, where the customer enters the transaction code and the admin confirms the order as paid',
+        'Driver module for assigned deliveries',
+      ],
+      stack: [
+        'React',
+        'TypeScript',
+        'Vite',
+        'Tailwind CSS',
+        'Node.js',
+        'Express',
+        'Prisma',
+      ],
+      screenshots: [],
+    },
   },
   {
     id: 'ziwani-landing',

@@ -1,6 +1,12 @@
 import { siteContent } from '../data/content';
 
-export function WhatsAppButton() {
+interface WhatsAppButtonProps {
+  hidden?: boolean;
+}
+
+export function WhatsAppButton({ hidden = false }: WhatsAppButtonProps) {
+  if (hidden) return null;
+
   const { href, ariaLabel } = siteContent.whatsapp;
 
   return (
