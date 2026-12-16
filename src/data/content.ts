@@ -279,21 +279,6 @@ export const experience: ExperienceItem[] = [
     description:
       'Brand identity, social media graphics, posters, photography and video for local clients.',
   },
-  {
-    id: 'advanced-tech-intern',
-    title: 'IT Support Intern',
-    organisation: 'Advanced Tech Computers',
-    period: '[REAL DATES]',
-    description: '[REAL ONE-LINE DESCRIPTION]',
-  },
-  {
-    id: 'kemu-diploma',
-    title: 'Diploma in Information Technology',
-    organisation: 'Kenya Methodist University (KEMU)',
-    period: '[START YEAR] to [END YEAR OR present]',
-    description:
-      'Foundations in software development, database management, networking, and IT systems.',
-  },
 ];
 
 // ─── Site-wide Content ─────────────────────────────────────────────────────────
