@@ -32,6 +32,9 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
     caseStudy,
   } = project;
 
+  const hasExternalCaseStudyLink =
+    !caseStudy && Boolean(link && link.trim() !== '' && link.trim() !== '#');
+
   return (
     <article
       aria-labelledby={`project-title-${project.id}`}
@@ -138,33 +141,35 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
           </div>
         )}
 
-        {/* "View Case Study ->" link with accessible name */}
-        <div className="mt-4 pt-2">
-          <a
-            href={link}
-            aria-label={`View case study: ${title}`}
-            className="
-              group/link inline-flex items-center gap-1.5
-              font-mono text-xs font-medium uppercase tracking-[0.08em]
-              text-cobalt transition-colors duration-150
-              hover:text-cobalt-hover
-              focus-visible:rounded-sm focus-visible:outline-none
-              focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2
-              focus-visible:ring-offset-surface
-            "
-          >
-            <span>View Case Study</span>
-            <span
-              aria-hidden="true"
+        {/* "View Case Study ->" link only when a real non-# external link exists and no modal caseStudy */}
+        {hasExternalCaseStudyLink && (
+          <div className="mt-4 pt-2">
+            <a
+              href={link}
+              aria-label={`View case study: ${title}`}
               className="
-                inline-block translate-x-0 transition-transform duration-200
-                group-hover/link:translate-x-1 motion-reduce:group-hover/link:translate-x-0
+                group/link inline-flex items-center gap-1.5
+                font-mono text-xs font-medium uppercase tracking-[0.08em]
+                text-cobalt transition-colors duration-150
+                hover:text-cobalt-hover
+                focus-visible:rounded-sm focus-visible:outline-none
+                focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2
+                focus-visible:ring-offset-surface
               "
             >
-              -&gt;
-            </span>
-          </a>
-        </div>
+              <span>View Case Study</span>
+              <span
+                aria-hidden="true"
+                className="
+                  inline-block translate-x-0 transition-transform duration-200
+                  group-hover/link:translate-x-1 motion-reduce:group-hover/link:translate-x-0
+                "
+              >
+                -&gt;
+              </span>
+            </a>
+          </div>
+        )}
       </div>
     </article>
   );
