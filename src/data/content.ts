@@ -216,6 +216,49 @@ export const projects: Project[] = [
     link: '#',
     aspectRatio: 'aspect-[16/10]',
   },
+  {
+    id: 'nexustech-hub',
+    index: '06',
+    year: '2026',
+    title: 'NexusTech Hub',
+    description:
+      'A modern e-commerce platform for tech enthusiasts in Kenya. Shoppers browse electronics, manage a cart and wishlist, and pay with M-Pesa, card or PayPal. Admins run inventory, customers and sales from a dashboard.',
+    category: 'web',
+    tags: ['REACT', 'TAILWIND', 'SUPABASE', 'CAPACITOR'],
+    image: '/images/nexustechhub.webp',
+    imageAlt: 'NexusTech Hub e-commerce platform and admin dashboard preview',
+    link: '#',
+    repoUrl: 'https://github.com/beingickonic/NexusTech-Hub-',
+    aspectRatio: 'aspect-[1536/1024]',
+    caseStudy: {
+      overview:
+        'NexusTech Hub is an e-commerce platform for tech buyers in Kenya, built as a thin client on a serverless backend. It handles accounts, a product catalogue, carts, secure payments and an admin dashboard.',
+      problem:
+        'Buying electronics online in Kenya needs local payment methods and trustworthy checkout. The platform combines M-Pesa, card and PayPal payments with inventory that stays accurate, and gives the shop owner one place to manage products, customers and sales.',
+      role: ['Full-stack development'],
+      features: [
+        'Secure sign-up, login and password recovery with Supabase Auth',
+        'Product catalogue with category navigation, filtering and inventory checks',
+        'Persistent cart and wishlist tied to each user',
+        'Checkout with M-Pesa STK Push, Flutterwave and PayPal',
+        'Admin dashboard with customer management, inventory and sales analytics charts',
+        'PDF invoices generated and emailed automatically through Edge Functions',
+        'Android app build using Capacitor',
+      ],
+      stack: [
+        'React 19',
+        'Vite',
+        'Tailwind CSS',
+        'Supabase',
+        'PostgreSQL',
+        'Edge Functions',
+        'Capacitor',
+        'Sentry',
+        'Vercel',
+      ],
+      screenshots: [],
+    },
+  },
 ];
 
 // ─── Visual Gallery Data ───────────────────────────────────────────────────────
