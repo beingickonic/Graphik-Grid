@@ -48,6 +48,21 @@ export interface HeroMockupAsset {
   caption: string;
 }
 
+export interface SkillGroup {
+  id: string;
+  index: string;
+  title: string;
+  items: string[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  title: string;
+  organisation: string;
+  period: string;
+  description: string;
+}
+
 export interface SiteContent {
   identity: {
     name: string;
@@ -81,6 +96,10 @@ export interface SiteContent {
       poster: HeroMockupAsset;
       logo: HeroMockupAsset;
     };
+  };
+  whatsapp: {
+    href: string;
+    ariaLabel: string;
   };
 }
 
@@ -222,6 +241,62 @@ export const gallery: GalleryItem[] = [
   },
 ];
 
+// ─── Skills & Experience Data ──────────────────────────────────────────────────
+
+export const skills: SkillGroup[] = [
+  {
+    id: 'frontend',
+    index: '01',
+    title: 'Frontend',
+    items: ['HTML/CSS', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'],
+  },
+  {
+    id: 'backend-mobile',
+    index: '02',
+    title: 'Backend & Mobile',
+    items: ['PHP', 'Node.js', 'Android (Java/Kotlin)'],
+  },
+  {
+    id: 'design',
+    index: '03',
+    title: 'Design',
+    items: ['Photoshop', 'Illustrator', 'Canva'],
+  },
+  {
+    id: 'media',
+    index: '04',
+    title: 'Media',
+    items: ['Premiere Pro', 'CapCut', 'Photography'],
+  },
+];
+
+export const experience: ExperienceItem[] = [
+  {
+    id: 'freelance-creative',
+    title: 'Freelance Graphic Designer, Photographer & Videographer',
+    organisation: 'Self-Employed / Graphik Grid',
+    period: '2022 – Present',
+    description:
+      'Brand identity, social media graphics, posters, photography and video for local clients.',
+  },
+  {
+    id: 'advanced-tech-intern',
+    title: 'IT Support Intern',
+    organisation: 'Advanced Tech Computers',
+    period: '4 months, [YEAR]',
+    description:
+      'Hardware and software support, system troubleshooting, and local network setup.',
+  },
+  {
+    id: 'kemu-diploma',
+    title: 'Diploma in Information Technology',
+    organisation: 'Kenya Methodist University (KEMU)',
+    period: '[START YEAR] – [END YEAR]',
+    description:
+      'Foundations in software development, database management, networking, and IT systems.',
+  },
+];
+
 // ─── Site-wide Content ─────────────────────────────────────────────────────────
 
 export const siteContent: SiteContent = {
@@ -284,5 +359,9 @@ export const siteContent: SiteContent = {
         caption: 'NexusTechHub',
       },
     },
+  },
+  whatsapp: {
+    href: 'https://wa.me/254728097596?text=Hi%20Derrick%2C%20I%20found%20your%20portfolio',
+    ariaLabel: 'Chat on WhatsApp',
   },
 };

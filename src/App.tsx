@@ -1,9 +1,12 @@
+import { WhatsAppButton } from './components';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
+import { Experience } from './sections/Experience';
 import { Hero } from './sections/Hero';
 import { Navbar } from './sections/Navbar';
 import { Process } from './sections/Process';
 import { Services } from './sections/Services';
+import { Skills } from './sections/Skills';
 import { VisualGallery } from './sections/VisualGallery';
 import { Works } from './sections/Works';
 
@@ -19,15 +22,19 @@ export function App() {
 
       <Navbar />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 pb-20 sm:pb-12">
         <Hero />
         <Works />
         <VisualGallery />
         <Services />
         <About />
+        <Skills />
+        <Experience />
         <Process />
         <Contact />
       </main>
+
+      <WhatsAppButton />
     </div>
   );
 }

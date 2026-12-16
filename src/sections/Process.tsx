@@ -16,7 +16,7 @@ export function Process() {
     >
       <Container>
         <SectionLabel
-          index="06"
+          index="07"
           label="PROCESS"
           title="How Ideas Become Products"
           titleId="process-title"

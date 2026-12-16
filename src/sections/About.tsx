@@ -9,7 +9,7 @@ export function About() {
     >
       <Container>
         <SectionLabel
-          index="05"
+          index="04"
           label="ABOUT"
           title="Design & Engineering in Tandem"
           titleId="about-title"
