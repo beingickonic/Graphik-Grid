@@ -44,7 +44,7 @@ export function About() {
               </p>
               <div className="flex flex-wrap gap-2 pt-2">
                 <Tag label="NAIROBI, KENYA" />
-                <Tag label="5+ YEARS" />
+                <Tag label="4+ YEARS" />
                 <Tag label="50+ PROJECTS" />
               </div>
             </div>

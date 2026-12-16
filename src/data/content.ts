@@ -283,15 +283,14 @@ export const experience: ExperienceItem[] = [
     id: 'advanced-tech-intern',
     title: 'IT Support Intern',
     organisation: 'Advanced Tech Computers',
-    period: '4 months, [YEAR]',
-    description:
-      'Hardware and software support, system troubleshooting, and local network setup.',
+    period: '[REAL DATES]',
+    description: '[REAL ONE-LINE DESCRIPTION]',
   },
   {
     id: 'kemu-diploma',
     title: 'Diploma in Information Technology',
     organisation: 'Kenya Methodist University (KEMU)',
-    period: '[START YEAR] – [END YEAR]',
+    period: '[START YEAR] to [END YEAR OR present]',
     description:
       'Foundations in software development, database management, networking, and IT systems.',
   },
