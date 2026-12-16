@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Container, StatusBadge } from '../components';
+import { Button, Container } from '../components';
 import { siteContent } from '../data/content';
 
 export function Navbar() {
@@ -92,13 +92,17 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right: Status Badge, CTA, Mobile Hamburger */}
-          <div className="flex items-center gap-3">
-            <StatusBadge
-              status="online"
-              label={identity.availabilityShort}
-              className="hidden sm:inline-flex"
-            />
+          {/* Right: Download CV, CTA, Mobile Hamburger */}
+          <div className="flex items-center gap-4">
+            <a
+              href="/Derrick-Muriithi-CV.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex link-signal font-mono text-xs uppercase tracking-[0.08em] text-ink-secondary transition-colors duration-150 hover:text-ink focus-visible:text-ink"
+            >
+              Download CV
+            </a>
             <Button
               href={navigation.ctaHref}
               variant="primary"
@@ -178,13 +182,24 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="mt-auto flex flex-col gap-4 border-t border-hairline pt-5">
-            <div className="flex items-center justify-between">
-              <StatusBadge status="online" label={identity.availabilityFull} />
+          <div className="mt-auto flex flex-col gap-3 border-t border-hairline pt-5">
+            <div className="flex items-center justify-end">
               <span className="font-mono text-xs text-ink-secondary">
                 Nairobi, KE
               </span>
             </div>
+            <Button
+              href="/Derrick-Muriithi-CV.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              size="md"
+              className="w-full"
+              onClick={() => setMenuOpen(false)}
+            >
+              Download CV
+            </Button>
             <Button
               href={navigation.ctaHref}
               variant="primary"

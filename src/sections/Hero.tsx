@@ -56,6 +56,16 @@ export function Hero() {
               >
                 {hero.secondaryCta.label}
               </Button>
+              <Button
+                href="/Derrick-Muriithi-CV.pdf"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                size="md"
+              >
+                Download CV
+              </Button>
             </div>
 
             {/* Three Key Stats */}

@@ -260,16 +260,16 @@ export const siteContent: SiteContent = {
     },
     stats: [
       { value: '100%', label: 'Design + Build' },
-      { value: '50+', label: 'Projects Shipped' },
-      { value: '5+', label: 'Years Experience' },
+      { value: '10+', label: 'Projects Shipped' },
+      { value: '4+', label: 'Years Experience' },
     ],
     mockup: {
-      browserUrl: 'kora-studio.dev',
+      browserUrl: 'graphikgrid.dev',
       website: {
         src: '/images/kora-platform-ui.webp',
-        alt: 'Kora Studio web platform interface mockup designed and engineered by Muriithi Derrick',
+        alt: 'Graphik Grid web platform interface mockup designed and engineered by Muriithi Derrick',
         tag: 'WEB + BRAND',
-        caption: 'Kora Platform UI',
+        caption: 'Graphik Grid UI',
       },
       poster: {
         src: '/images/hero-poster.jpg',
