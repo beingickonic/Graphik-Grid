@@ -97,7 +97,7 @@ export function Works({ onCaseStudyOpenChange }: WorksProps) {
                   'font-mono text-xs uppercase tracking-[0.08em] font-medium transition-all duration-150',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
                   isActive
-                    ? 'border-cobalt bg-cobalt text-white shadow-card'
+                    ? 'border-cobalt bg-cobalt text-on-cobalt shadow-card'
                     : 'border-hairline bg-surface text-ink-secondary hover:border-cobalt/40 hover:bg-muted hover:text-ink',
                 ].join(' ')}
               >
@@ -107,7 +107,7 @@ export function Works({ onCaseStudyOpenChange }: WorksProps) {
                   className={[
                     'rounded-full px-1.5 py-0.2 text-[10px] leading-tight',
                     isActive
-                      ? 'bg-white/20 text-white'
+                      ? 'bg-on-cobalt/20 text-on-cobalt'
                       : 'bg-muted text-ink-secondary border border-hairline',
                   ].join(' ')}
                 >

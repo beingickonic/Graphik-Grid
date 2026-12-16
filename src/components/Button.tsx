@@ -22,7 +22,7 @@ export type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
 const VARIANT_CLASSES: Record<'primary' | 'secondary', string> = {
   primary:
-    'bg-cobalt text-white border border-cobalt hover:bg-cobalt-hover hover:border-cobalt-hover shadow-card hover:shadow-card-hover',
+    'bg-cobalt text-on-cobalt border border-cobalt hover:bg-cobalt-hover hover:border-cobalt-hover shadow-card hover:shadow-card-hover',
   secondary:
     'bg-surface text-ink border border-hairline hover:bg-muted shadow-card',
 };

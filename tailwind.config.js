@@ -1,18 +1,20 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        canvas: '#F8F6F2',
-        surface: '#FFFFFF',
-        muted: '#F1EFEA',
-        ink: '#111111',
-        'ink-secondary': '#666666',
-        hairline: '#E5E2DA',
-        cobalt: '#2F5BFF',
-        'cobalt-hover': '#1A44E6',
-        signal: '#FF5A1F',
+        canvas: 'rgb(var(--canvas) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        'ink-secondary': 'rgb(var(--ink-secondary) / <alpha-value>)',
+        hairline: 'rgb(var(--hairline) / <alpha-value>)',
+        cobalt: 'rgb(var(--cobalt) / <alpha-value>)',
+        'cobalt-hover': 'rgb(var(--cobalt-hover) / <alpha-value>)',
+        'on-cobalt': 'rgb(var(--on-cobalt) / <alpha-value>)',
+        signal: 'rgb(var(--signal) / <alpha-value>)',
       },
       fontFamily: {
         heading: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
@@ -32,13 +34,11 @@ export default {
         'gutter-desktop': '3rem',
       },
       boxShadow: {
-        card: '0 2px 10px -2px rgba(17, 17, 17, 0.04), 0 1px 3px 0 rgba(17, 17, 17, 0.03)',
-        'card-hover':
-          '0 10px 24px -6px rgba(47, 91, 255, 0.14), 0 4px 10px -2px rgba(47, 91, 255, 0.06)',
-        'input-focus': '0 0 0 3px rgba(47, 91, 255, 0.16)',
+        card: 'var(--shadow-card)',
+        'card-hover': 'var(--shadow-card-hover)',
+        'input-focus': 'var(--shadow-input-focus)',
       },
     },
   },
   plugins: [],
 };
-

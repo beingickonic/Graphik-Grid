@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Container } from '../components';
+import { Button, Container, ThemeToggle } from '../components';
 import { siteContent } from '../data/content';
 
 export function Navbar() {
@@ -56,7 +56,7 @@ export function Navbar() {
             href="#top"
             className="group inline-flex items-center gap-3 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-control border border-hairline bg-surface p-1 transition-colors duration-200 group-hover:border-cobalt">
+            <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-control border border-hairline bg-surface p-1 transition-colors duration-200 group-hover:border-cobalt dark:bg-[#F8F6F2]">
               <img
                 src="/images/graphik-grid-logo.webp"
                 alt="Graphik Grid logo"
@@ -92,8 +92,8 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right: Download CV, CTA, Mobile Hamburger */}
-          <div className="flex items-center gap-4">
+          {/* Right: Download CV, CTA, Theme Toggle, Mobile Hamburger */}
+          <div className="flex items-center gap-3 sm:gap-4">
             <a
               href="/Derrick-Muriithi-CV.pdf"
               download
@@ -111,6 +111,9 @@ export function Navbar() {
             >
               {navigation.ctaLabel}
             </Button>
+            <div className="hidden md:inline-flex">
+              <ThemeToggle />
+            </div>
 
             {/* Mobile Hamburger / Close Trigger */}
             <button
@@ -183,7 +186,8 @@ export function Navbar() {
           </nav>
 
           <div className="mt-auto flex flex-col gap-3 border-t border-hairline pt-5">
-            <div className="flex items-center justify-end">
+            <div className="flex items-center justify-between">
+              <ThemeToggle />
               <span className="font-mono text-xs text-ink-secondary">
                 Nairobi, KE
               </span>

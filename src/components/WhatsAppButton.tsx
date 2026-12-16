@@ -18,7 +18,7 @@ export function WhatsAppButton({ hidden = false }: WhatsAppButtonProps) {
       className="
         fixed bottom-5 right-5 z-40
         inline-flex h-12 w-12 items-center justify-center
-        rounded-full border border-cobalt bg-cobalt text-white
+        rounded-full border border-cobalt bg-cobalt text-on-cobalt
         shadow-card transition-all duration-200
         hover:scale-105 hover:bg-cobalt-hover hover:shadow-card-hover
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-canvas

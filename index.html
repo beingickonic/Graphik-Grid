@@ -9,6 +9,18 @@
       content="Graphik Grid by Muriithi Derrick — graphic design and web development studio in Nairobi, crafting brand identities and React websites."
     />
     <meta name="theme-color" content="#F8F6F2" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0F0F0E' : '#F8F6F2');
+        } catch (_) {}
+      })();
+    </script>
     <link rel="canonical" href="https://graphik-grid.vercel.app" />
 
     <!-- Open Graph -->

@@ -145,7 +145,7 @@ export function VisualGallery() {
                     motion-reduce:transition-none
                   "
                 >
-                  <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/20 bg-ink/85 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-sm shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-hairline bg-surface/90 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-ink backdrop-blur-sm shadow-sm">
                     <span>// {item.category.toUpperCase()}</span>
                     <span className="text-signal">{item.year}</span>
                   </span>
