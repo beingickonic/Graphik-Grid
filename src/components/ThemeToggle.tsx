@@ -1,25 +1,15 @@
 import { useEffect, useState } from 'react';
 
 function getInitialIsDark(): boolean {
-  if (typeof document !== 'undefined') {
-    if (document.documentElement.classList.contains('dark')) {
-      return true;
-    }
+  if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
+    return true;
   }
 
   try {
-    const stored = localStorage.getItem('theme');
-    if (stored === 'dark') return true;
-    if (stored === 'light') return false;
+    return localStorage.getItem('theme') === 'dark';
   } catch {
-    // Ignore storage access errors
+    return false;
   }
-
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-
-  return false;
 }
 
 function applyTheme(isDark: boolean) {

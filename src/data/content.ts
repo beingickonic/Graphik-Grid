@@ -13,12 +13,23 @@ export interface GalleryItem {
   aspectRatio: string;
 }
 
+export interface TechBreakdownItem {
+  name: string;
+  purpose: string;
+}
+
+export interface TechBreakdownGroup {
+  category: string;
+  items: TechBreakdownItem[];
+}
+
 export interface ProjectCaseStudy {
   overview: string;
   problem: string;
   role: string[];
   features: string[];
   stack: string[];
+  techBreakdown?: TechBreakdownGroup[];
   screenshots: { src: string; alt: string }[];
 }
 
@@ -165,39 +176,40 @@ export const projects: Project[] = [
     year: '2026',
     title: 'Ziwani Management',
     description:
-      'A mobile-first poultry farm management monorepo for Ziwani Poultry Farm (Meru, Kenya) with cookie-based JWT auth, customer approvals, and a daily operations dashboard.',
+      'A mobile-first poultry farm management monorepo for Ziwani Poultry Farm (Meru, Kenya) covering farm operations, catalogue, customer orders, manual M-Pesa verification, and finance.',
     category: 'web',
-    tags: ['REACT', 'TYPESCRIPT', 'EXPRESS', 'PRISMA', 'TAILWIND'],
-    image: '/images/ziwani demo.jpeg',
+    tags: ['REACT 19', 'TYPESCRIPT', 'EXPRESS 5', 'PRISMA 6', 'TAILWIND'],
+    image: '/images/ziwani-demo.webp',
     imageAlt: 'Ziwani Management daily farm operations dashboard interface',
     link: '#',
     repoUrl: 'https://github.com/beingickonic/ziwani-management-sys',
-    aspectRatio: 'aspect-[16/10]',
+    aspectRatio: 'aspect-[16/9]',
     caseStudy: {
       overview:
-        'A poultry farm management web application for Ziwani Poultry Farm (Meru, Kenya; Africa/Nairobi timezone), built as a mobile-first responsive monorepo (client, server, shared) with future Capacitor Android and iOS packaging in mind.',
+        'A poultry farm management web application for Ziwani Poultry Farm (Meru, Kenya; Africa/Nairobi timezone), built as a mobile-first responsive npm workspaces monorepo (client, server, shared) with future Capacitor mobile packaging in mind.',
       problem:
-        'Paper clipboards and scattered farm notebooks kept daily poultry house records, feed and health tracking, customer onboarding, and finances disconnected. The farm needed one centralised, role-aware system to replace manual tracking.',
+        'Paper clipboards and scattered farm notebooks kept daily poultry house records, feed and health tracking, customer orders, and finances disconnected. The farm needed one centralised, role-aware system to replace manual tracking.',
       role: [
         'UI and UX design',
         'Frontend development',
         'Backend and database development',
       ],
       features: [
-        'Public landing page with feature overview, role summary, and customer sign-up links',
         'Cookie-based JWT sessions (HttpOnly, SameSite=Lax) with HMAC-SHA256 anti-CSRF protection, rate limiting, and 5-attempt login lockout',
-        'Admin user management for approving or rejecting pending customer registrations and resetting passwords',
-        'Today Dashboard with summary strip, attention list, responsive house board, 14-day egg production chart, 7-day income vs. expenses chart, and interactive record modals',
-        'Role-aware application shell and route guards for Farm Operations, Finance, Sales & Delivery, Driver, and Customer modules',
+        'Admin user management for approving pending customer registrations, role assignment, and audit logging',
+        'Live Today Dashboard and farm modules for houses, flocks, egg production, feed stock, and poultry health/vaccinations',
+        'Product catalogue, shopping cart, checkout, and manual M-Pesa payment verification workflow',
+        'Finance workspace with automatic income entries on verified order payments, category breakdowns, and CSV export',
         'Internal KES integer minor-unit currency handling (displayed as KSh) and DD/MM/YYYY Africa/Nairobi date formatting',
       ],
       stack: [
         'React 19',
         'TypeScript',
         'Vite 8',
-        'Tailwind CSS',
+        'Tailwind CSS 3.4',
         'React Router v6',
-        'TanStack Query',
+        'TanStack Query v5',
+        'React Hook Form',
         'Zod',
         'Node.js',
         'Express 5',
@@ -205,6 +217,41 @@ export const projects: Project[] = [
         'SQLite',
         'Vitest',
         'Playwright',
+      ],
+      techBreakdown: [
+        {
+          category: 'Frontend',
+          items: [
+            { name: 'React 19 & TypeScript', purpose: 'Type-safe component UI across internal operations and customer portal.' },
+            { name: 'Vite 8 & Tailwind CSS 3.4', purpose: 'Fast bundling and mobile-first responsive styling.' },
+            { name: 'React Router v6', purpose: 'Client-side routing with 6-role route guards.' },
+            { name: 'TanStack Query v5', purpose: 'Server-state caching, synchronization, and refetching.' },
+            { name: 'React Hook Form & Zod', purpose: 'Form state management with shared schema validation.' },
+            { name: 'Lucide React', purpose: 'Consistent UI iconography.' },
+          ],
+        },
+        {
+          category: 'Backend',
+          items: [
+            { name: 'Node.js & Express 5', purpose: 'REST API server running via tsx in an npm workspaces monorepo.' },
+            { name: 'JWT, bcryptjs & HMAC-SHA256', purpose: 'HttpOnly cookie sessions, password hashing, tokenVersion revocation, and anti-CSRF protection.' },
+            { name: 'Helmet, CORS & Rate Limit', purpose: 'HTTP security headers, origin control, and brute-force protection.' },
+          ],
+        },
+        {
+          category: 'Database & Infrastructure',
+          items: [
+            { name: 'Prisma ORM 6', purpose: 'Type-safe schema, migrations, and transactional stock/ledger queries.' },
+            { name: 'SQLite', purpose: 'Relational database structured for clean portability to PostgreSQL.' },
+          ],
+        },
+        {
+          category: 'Tools & Testing',
+          items: [
+            { name: 'Vitest, Supertest & Testing Library', purpose: 'Unit and API/UI integration test suites across shared, server, and client.' },
+            { name: 'Playwright & Git', purpose: 'Multi-viewport browser QA verification and version control.' },
+          ],
+        },
       ],
       screenshots: [],
     },
@@ -217,7 +264,7 @@ export const projects: Project[] = [
     description:
       'A modern e-commerce platform for tech enthusiasts in Kenya. Shoppers browse electronics, manage a cart and wishlist, and pay with M-Pesa, card or PayPal. Admins run inventory, customers and sales from a dashboard.',
     category: 'web',
-    tags: ['REACT', 'TAILWIND', 'SUPABASE', 'CAPACITOR'],
+    tags: ['REACT 19', 'TAILWIND', 'SUPABASE', 'CAPACITOR 8'],
     image: '/images/nexustechhub.webp',
     imageAlt: 'NexusTech Hub e-commerce platform and admin dashboard preview',
     link: '#',
@@ -225,29 +272,73 @@ export const projects: Project[] = [
     aspectRatio: 'aspect-[1536/1024]',
     caseStudy: {
       overview:
-        'NexusTech Hub is an e-commerce platform for tech buyers in Kenya, built as a thin client on a serverless backend. It handles accounts, a product catalogue, carts, secure payments and an admin dashboard.',
+        'NexusTech Hub is an e-commerce and multi-portal ERP platform for tech buyers in Kenya, built as a thin client on a serverless Supabase backend with PWA support and Capacitor Android packaging.',
       problem:
         'Buying electronics online in Kenya needs local payment methods and trustworthy checkout. The platform combines M-Pesa, card and PayPal payments with inventory that stays accurate, and gives the shop owner one place to manage products, customers and sales.',
       role: ['Full-stack development'],
       features: [
-        'Secure sign-up, login and password recovery with Supabase Auth',
-        'Product catalogue with category navigation, filtering and inventory checks',
+        'Secure sign-up, login and password recovery with Supabase Auth and PostgreSQL Row Level Security (RLS)',
+        'Product catalogue with category navigation, filtering, warehouse and inventory checks',
         'Persistent cart and wishlist tied to each user',
-        'Checkout with M-Pesa STK Push, Flutterwave and PayPal',
-        'Admin dashboard with customer management, inventory and sales analytics charts',
-        'PDF invoices generated and emailed automatically through Edge Functions',
-        'Android app build using Capacitor',
+        'Checkout with M-Pesa STK Push, Flutterwave and PayPal via Supabase Edge Functions',
+        'Admin dashboard with customer management, procurement/ERP modules, and Recharts sales analytics',
+        'PDF invoices generated via jsPDF / Edge Functions and email dispatch',
+        'PWA support and native Android build using Capacitor 8',
       ],
       stack: [
         'React 19',
-        'Vite',
-        'Tailwind CSS',
+        'TypeScript',
+        'Vite 8',
+        'Tailwind CSS 3.4',
+        'React Router v7',
+        'Framer Motion',
+        'Recharts',
         'Supabase',
         'PostgreSQL',
         'Edge Functions',
-        'Capacitor',
+        'Capacitor 8',
         'Sentry',
         'Vercel',
+      ],
+      techBreakdown: [
+        {
+          category: 'Frontend',
+          items: [
+            { name: 'React 19 & TypeScript', purpose: 'Component architecture across storefront, admin, and ERP portals.' },
+            { name: 'Vite 8 & vite-plugin-pwa', purpose: 'Production bundling, chunk splitting, and Progressive Web App manifest.' },
+            { name: 'Tailwind CSS 3.4 & Framer Motion', purpose: 'Responsive utility styling and UI motion.' },
+            { name: 'React Router v7', purpose: 'Multi-portal client-side routing.' },
+            { name: 'Recharts, Lucide React & jsPDF', purpose: 'Sales analytics charts, icons, toast notifications, and client-side PDFs.' },
+          ],
+        },
+        {
+          category: 'Backend',
+          items: [
+            { name: 'Supabase Edge Functions (Deno)', purpose: 'Serverless payment webhooks/initiation (M-Pesa, Flutterwave, PayPal), invoice generation, and email dispatch.' },
+            { name: 'Vercel Serverless API', purpose: 'Admin user management endpoint (api/admin-users.js).' },
+            { name: 'Supabase Auth', purpose: 'JWT-based user authentication and session management.' },
+          ],
+        },
+        {
+          category: 'Database & Infrastructure',
+          items: [
+            { name: 'PostgreSQL (Supabase)', purpose: 'Relational database with SQL migrations and Row Level Security (RLS) policies.' },
+            { name: 'Vercel', purpose: 'Frontend hosting with SPA rewrites and security headers.' },
+            { name: 'Sentry', purpose: 'Real-time error monitoring across web and Capacitor builds.' },
+          ],
+        },
+        {
+          category: 'Mobile',
+          items: [
+            { name: 'Capacitor 8 (Android / iOS)', purpose: 'Native Android project with Gradle, push notifications, network status, and splash/status bar plugins.' },
+          ],
+        },
+        {
+          category: 'Tools & Development',
+          items: [
+            { name: 'ESLint 10, Supabase CLI & Git', purpose: 'Code linting, database/function deployments, and version control.' },
+          ],
+        },
       ],
       screenshots: [],
     },
@@ -322,26 +413,74 @@ export const skills: SkillGroup[] = [
   {
     id: 'frontend',
     index: '01',
-    title: 'Frontend',
-    items: ['HTML/CSS', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'],
+    title: 'Frontend Development',
+    items: [
+      'HTML/CSS',
+      'JavaScript',
+      'TypeScript',
+      'React 19',
+      'Tailwind CSS',
+      'React Router',
+      'TanStack Query',
+      'Vite',
+    ],
   },
   {
-    id: 'backend-mobile',
+    id: 'backend',
     index: '02',
-    title: 'Backend & Mobile',
-    items: ['PHP', 'Node.js', 'Android (Java/Kotlin)'],
+    title: 'Backend Development',
+    items: [
+      'Node.js',
+      'Express 5',
+      'PHP',
+      'REST APIs',
+      'Supabase Edge Functions',
+      'Zod',
+    ],
+  },
+  {
+    id: 'database',
+    index: '03',
+    title: 'Database Management',
+    items: [
+      'PostgreSQL',
+      'Prisma ORM',
+      'SQLite',
+      'Supabase (RLS)',
+      'MySQL',
+    ],
+  },
+  {
+    id: 'mobile',
+    index: '04',
+    title: 'Mobile Application Development',
+    items: ['Capacitor', 'Android (Java/Kotlin)', 'PWA'],
   },
   {
     id: 'design',
-    index: '03',
-    title: 'Design',
-    items: ['Photoshop', 'Illustrator', 'Canva'],
+    index: '05',
+    title: 'UI/UX & Graphic Design',
+    items: ['Photoshop', 'Illustrator', 'Canva', 'Figma', 'Brand Identity'],
   },
   {
     id: 'media',
-    index: '04',
-    title: 'Media',
-    items: ['Premiere Pro', 'CapCut', 'Photography'],
+    index: '06',
+    title: 'Photography & Videography',
+    items: ['Premiere Pro', 'CapCut', 'Photography', 'Videography'],
+  },
+  {
+    id: 'tools',
+    index: '07',
+    title: 'Development Tools & Technologies',
+    items: [
+      'Git',
+      'GitHub',
+      'Vitest',
+      'Playwright',
+      'ESLint',
+      'Oxlint',
+      'Vercel',
+    ],
   },
 ];
 

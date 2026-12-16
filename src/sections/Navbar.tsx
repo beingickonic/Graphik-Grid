@@ -50,7 +50,7 @@ export function Navbar() {
         }`}
       >
       <Container>
-        <div className="flex h-16 lg:h-[72px] items-center justify-between gap-4">
+        <div className="flex h-16 lg:h-[72px] items-center justify-between gap-2 lg:gap-4">
           {/* Left: Brand Name / Logo */}
           <a
             href="#top"
@@ -70,7 +70,7 @@ export function Navbar() {
               <span className="font-heading text-base font-bold tracking-tight text-ink">
                 {identity.name}
               </span>
-              <span className="mt-0.5 hidden font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary sm:inline">
+              <span className="mt-0.5 hidden font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary lg:inline">
                 Design // Code
               </span>
             </span>
@@ -79,7 +79,7 @@ export function Navbar() {
           {/* Center/Right: Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 lg:gap-8"
+            className="hidden md:flex items-center gap-3 lg:gap-7 xl:gap-8"
           >
             {navigation.links.map((link) => (
               <a
@@ -93,13 +93,13 @@ export function Navbar() {
           </nav>
 
           {/* Right: Download CV, CTA, Theme Toggle, Mobile Hamburger */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2.5 lg:gap-4">
             <a
               href="/Derrick-Muriithi-CV.pdf"
               download
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex link-signal font-mono text-xs uppercase tracking-[0.08em] text-ink-secondary transition-colors duration-150 hover:text-ink focus-visible:text-ink"
+              className="hidden md:inline-flex whitespace-nowrap link-signal font-mono text-xs uppercase tracking-[0.08em] text-ink-secondary transition-colors duration-150 hover:text-ink focus-visible:text-ink"
             >
               Download CV
             </a>

@@ -213,17 +213,44 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
             >
               // Tech stack
             </h3>
-            <div
-              role="list"
-              aria-label="Technology stack"
-              className="mt-3 flex flex-wrap gap-2"
-            >
-              {caseStudy.stack.map((tech) => (
-                <span key={tech} role="listitem">
-                  <Tag label={tech} />
-                </span>
-              ))}
-            </div>
+            {caseStudy.techBreakdown && caseStudy.techBreakdown.length > 0 ? (
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {caseStudy.techBreakdown.map((group) => (
+                  <div
+                    key={group.category}
+                    className="rounded-card border border-hairline bg-surface p-4"
+                  >
+                    <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-signal">
+                      // {group.category}
+                    </h4>
+                    <ul className="mt-2.5 space-y-2">
+                      {group.items.map((item) => (
+                        <li key={item.name} className="text-sm leading-snug">
+                          <span className="font-mono text-xs font-semibold text-ink">
+                            {item.name}
+                          </span>
+                          <span className="block font-body text-xs text-ink-secondary mt-0.5">
+                            {item.purpose}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div
+                role="list"
+                aria-label="Technology stack"
+                className="mt-3 flex flex-wrap gap-2"
+              >
+                {caseStudy.stack.map((tech) => (
+                  <span key={tech} role="listitem">
+                    <Tag label={tech} />
+                  </span>
+                ))}
+              </div>
+            )}
           </section>
 
           {/* 8. Screenshots (only rendered when non-empty) */}

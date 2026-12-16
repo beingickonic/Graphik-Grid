@@ -210,7 +210,7 @@ export function Contact() {
                 // NETWORK &amp; SOCIAL
               </span>
               <div className="flex flex-wrap gap-4 font-mono text-xs">
-                <a href="https://github.com" target="_blank" rel="noreferrer" className="text-ink hover:text-cobalt link-signal">GitHub</a>
+                <a href="https://github.com/beingickonic" target="_blank" rel="noopener noreferrer" className="text-ink hover:text-cobalt link-signal">GitHub</a>
                 <a href="https://behance.net" target="_blank" rel="noreferrer" className="text-ink hover:text-cobalt link-signal">Behance</a>
                 <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-ink hover:text-cobalt link-signal">LinkedIn</a>
                 <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-ink hover:text-cobalt link-signal">Instagram</a>
