@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { WhatsAppButton } from './components';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
@@ -38,6 +39,7 @@ export function App() {
       </main>
 
       <WhatsAppButton hidden={isCaseStudyOpen} />
+      <Analytics />
     </div>
   );
 }

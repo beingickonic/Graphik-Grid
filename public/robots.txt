@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yourdomain.com/sitemap.xml
-
+Sitemap: https://graphik-grid.vercel.app/sitemap.xml
